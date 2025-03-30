@@ -12,6 +12,7 @@ usage() {
   echo "Usage: $origin [OPTIONS] "
   echo "Options: "
   echo ""
+  echo "     build:     build package"
   echo "     worktree:  add gh-pages to git worktree"
   echo "     deploy:    deploy to gh-pages"
   echo ""
@@ -31,7 +32,7 @@ echo "MSG: starting deployment $(date)"
 add_worktree() {
 
   echo "MSG: Adding new worktree"
-  rm -rf _book
+  rm -rf dist
   git worktree add -B gh-pages dist origin/gh-pages
 
 }
@@ -39,9 +40,9 @@ add_worktree() {
 build () {
 
   echo "MSG: Building website"
-  rm -rf dist
+  rm -r dist/*
+  cp -r public/* dist/
   npm run build
-
 }
 
 deploy() {
@@ -63,6 +64,10 @@ deploy() {
 case "$1" in
   help|-h|--help)
     usage
+    exit
+    ;;
+  build)
+    build
     exit
     ;;
   worktree)
