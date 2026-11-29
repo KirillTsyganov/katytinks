@@ -4,6 +4,8 @@
       <RouterLink to="/">Home</RouterLink>
       <span aria-hidden="true">|</span>
       <RouterLink to="/about">About</RouterLink>
+      <span aria-hidden="true">|</span>
+      <RouterLink to="/projects">Side projects</RouterLink>
     </nav>
   </header>
 </template>
