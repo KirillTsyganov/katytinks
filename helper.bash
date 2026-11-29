@@ -41,7 +41,6 @@ build () {
 
   echo "MSG: Building website"
   rm -r dist/*
-  cp -r public/* dist/
   npm run build
 }
 

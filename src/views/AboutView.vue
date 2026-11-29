@@ -1,30 +1,21 @@
+<script setup>
+import { marked } from 'marked'
+import aboutMarkdown from '../content/pages/about.md?raw'
+
+// `?raw` makes Vite inline the file as a string at build time, so no fetch is needed.
+const html = marked.parse(aboutMarkdown)
+</script>
+
 <template>
-  <div class="about">
+  <article>
     <h1>Kirill Tsyganov</h1>
-    <article v-html="markdownHtml"></article>
-  </div>
+    <div class="prose" v-html="html"></div>
+  </article>
 </template>
 
-<script lang="ts">
-import { defineComponent, ref, onMounted } from 'vue'
-import { marked } from 'marked'
-
-export default defineComponent({
-  name: 'AboutView',
-  setup() {
-    const markdownHtml = ref('')
-
-    async function renderMarkdown(filePath: string) {
-      const response = await fetch(filePath)
-      const text = await response.text()
-      return marked(text)
-    }
-
-    onMounted(async () => {
-      markdownHtml.value = await renderMarkdown('pages/about.md')
-    })
-
-    return { markdownHtml }
-  },
-})
-</script>
+<style scoped>
+.prose {
+  font-family: var(--font-prose);
+  text-align: left;
+}
+</style>
